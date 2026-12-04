@@ -93,7 +93,7 @@ export class IncidentsService {
   }
 
   private async emitUpdate(
-    incident: Record<string, unknown>,
+    incident: IncidentRow,
     message: string,
     severity: 'CRITICAL' | 'WARNING' | 'INFO' | 'SUCCESS',
   ) {

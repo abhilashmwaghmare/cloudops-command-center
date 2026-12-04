@@ -1,6 +1,6 @@
 import { HttpError, type DualEventBus } from '@cloudops/shared';
 import { env } from '../config/env';
-import type { DeploymentsRepository } from '../repositories/deployments.repository';
+import type { DeploymentRow, DeploymentsRepository } from '../repositories/deployments.repository';
 
 export class DeploymentsService {
   constructor(
@@ -105,7 +105,7 @@ export class DeploymentsService {
   }
 
   private async emitUpdate(
-    deployment: Record<string, unknown>,
+    deployment: DeploymentRow,
     message: string,
     severity: 'INFO' | 'WARNING' = 'INFO',
   ) {
