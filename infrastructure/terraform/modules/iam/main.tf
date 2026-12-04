@@ -1,6 +1,16 @@
-variable "project_name" { type = string }
-variable "enable_cloudwatch_read" { type = bool; default = true }
-variable "s3_bucket_arn" { type = string; default = "" }
+variable "project_name" {
+  type = string
+}
+
+variable "enable_cloudwatch_read" {
+  type    = bool
+  default = true
+}
+
+variable "s3_bucket_arn" {
+  type    = string
+  default = ""
+}
 
 resource "aws_iam_role" "ec2_role" {
   name = "${var.project_name}-ec2-role"

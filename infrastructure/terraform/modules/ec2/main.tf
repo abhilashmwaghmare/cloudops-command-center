@@ -1,9 +1,28 @@
-variable "project_name" { type = string }
-variable "instance_type" { type = string; default = "t3.medium" }
-variable "subnet_id" { type = string }
-variable "security_group_id" { type = string }
-variable "iam_instance_profile" { type = string }
-variable "key_pair_name" { type = string; default = "" }
+variable "project_name" {
+  type = string
+}
+
+variable "instance_type" {
+  type    = string
+  default = "t3.medium"
+}
+
+variable "subnet_id" {
+  type = string
+}
+
+variable "security_group_id" {
+  type = string
+}
+
+variable "iam_instance_profile" {
+  type = string
+}
+
+variable "key_pair_name" {
+  type    = string
+  default = ""
+}
 
 data "aws_ami" "ubuntu" {
   most_recent = true

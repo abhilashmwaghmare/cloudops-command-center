@@ -1,7 +1,19 @@
-variable "project_name" { type = string }
-variable "vpc_id" { type = string }
-variable "igw_id" { type = string }
-variable "public_subnet_cidr" { type = string; default = "10.20.1.0/24" }
+variable "project_name" {
+  type = string
+}
+
+variable "vpc_id" {
+  type = string
+}
+
+variable "igw_id" {
+  type = string
+}
+
+variable "public_subnet_cidr" {
+  type    = string
+  default = "10.20.1.0/24"
+}
 
 resource "aws_subnet" "public" {
   vpc_id                  = var.vpc_id

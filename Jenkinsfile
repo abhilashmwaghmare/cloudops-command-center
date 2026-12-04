@@ -79,8 +79,10 @@ pipeline {
             steps {
                 script {
                     def reg = (params.REGISTRY_TYPE == 'ecr') ? env.ECR_REGISTRY : env.GHCR_REGISTRY
-                    sh "trivy fs --severity HIGH,CRITICAL --exit-code 0 ."
-                    sh "trivy image --severity HIGH,CRITICAL --exit-code 0 ${reg}/cloudops-api-gateway:${env.IMAGE_TAG}"
+                    sh "trivy fs --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 ."
+                    for (comp in env.APP_COMPONENTS.split(' ')) {
+                        sh "trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 ${reg}/cloudops-${comp}:${env.IMAGE_TAG}"
+                    }
                 }
             }
         }
