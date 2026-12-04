@@ -6,6 +6,8 @@ CloudOps Command Center is a real-time cloud operations and SRE platform modeled
 
 ## 2. High-Level System Diagram
 
+![CloudOps Command Center — Real-Time Microservices Architecture](./images/cloudops-system-architecture.jpg)
+
 ```mermaid
 flowchart TB
     subgraph ClientLayer["Client Layer"]
@@ -69,6 +71,8 @@ flowchart TB
 ```
 
 ## 3. End-to-End Real-Time Incident Scenario Flow
+
+![CloudOps Command Center — Real-Time Failure to Recovery Workflow](./images/cloudops-realtime-incident-flow.jpg)
 
 When the `payment-service` (or any monitored service) fails during a live demo or real event:
 

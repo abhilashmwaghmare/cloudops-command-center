@@ -8,6 +8,19 @@ Designed for both **real-world architectural demonstration** and **10-day hands-
 
 ---
 
+## Architecture & UI Showcase
+
+### System Architecture Blueprint
+![CloudOps Command Center — Real-Time Microservices Architecture](./docs/architecture/images/cloudops-system-architecture.jpg)
+
+### Enterprise Dashboard UI
+![CloudOps Command Center — Enterprise Dashboard UI](./docs/architecture/images/cloudops-dashboard-ui.jpg)
+
+### Real-Time Service Failure-to-Recovery Workflow
+![CloudOps Command Center — Real-Time Failure to Recovery Workflow](./docs/architecture/images/cloudops-realtime-incident-flow.jpg)
+
+---
+
 ## Architecture Overview
 
 ```mermaid
