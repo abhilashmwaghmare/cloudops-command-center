@@ -1,0 +1,14 @@
+global:
+  appMode: "LOCAL_MODE"
+  imagePullPolicy: "Never"
+
+hpa:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi

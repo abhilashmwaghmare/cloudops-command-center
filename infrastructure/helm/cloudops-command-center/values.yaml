@@ -1,0 +1,56 @@
+global:
+  imageRegistry: "cloudops"
+  imageTag: "latest"
+  imagePullPolicy: "IfNotPresent"
+  appMode: "LOCAL_MODE"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: cloudops.local
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 384Mi
+
+services:
+  api-gateway:
+    port: 8000
+    replicas: 1
+  auth-service:
+    port: 8001
+    replicas: 1
+  user-service:
+    port: 8002
+    replicas: 1
+  monitoring-service:
+    port: 8003
+    replicas: 1
+  alert-service:
+    port: 8004
+    replicas: 1
+  deployment-service:
+    port: 8005
+    replicas: 1
+  incident-service:
+    port: 8006
+    replicas: 1
+  log-service:
+    port: 8007
+    replicas: 1
+  analytics-service:
+    port: 8008
+    replicas: 1
+  notification-service:
+    port: 8009
+    replicas: 1

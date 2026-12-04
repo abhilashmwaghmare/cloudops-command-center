@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: cloudops-microservices
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - api-gateway:8000
+          - auth-service:8001
+          - user-service:8002
+          - monitoring-service:8003
+          - alert-service:8004
+          - deployment-service:8005
+          - incident-service:8006
+          - log-service:8007
+          - analytics-service:8008
+          - notification-service:8009

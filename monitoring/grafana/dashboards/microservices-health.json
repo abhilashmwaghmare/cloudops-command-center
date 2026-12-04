@@ -1,0 +1,23 @@
+{
+  "uid": "cloudops-microservices-health",
+  "title": "CloudOps - Microservices Health",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Healthy Microservices (UP)",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(up{job=\"cloudops-microservices\"})" }]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Per-Service Scrape Status",
+      "gridPos": { "h": 10, "w": 16, "x": 8, "y": 0 },
+      "targets": [{ "expr": "up{job=\"cloudops-microservices\"}", "instant": true }]
+    }
+  ]
+}

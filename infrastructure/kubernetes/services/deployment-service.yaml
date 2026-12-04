@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-service
+  namespace: cloudops
+  labels:
+    app: deployment-service
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: deployment-service }
+  template:
+    metadata:
+      labels: { app: deployment-service, tier: backend }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8005"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: deployment-service
+          image: cloudops/deployment-service:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8005 }]
+          envFrom:
+            - configMapRef: { name: cloudops-config }
+            - secretRef: { name: cloudops-secrets }
+          env:
+            - name: SERVICE_NAME
+              value: "deployment-service"
+            - name: PORT
+              value: "8005"
+          readinessProbe:
+            httpGet: { path: /ready, port: 8005 }
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8005 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "384Mi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: deployment-service
+  namespace: cloudops
+spec:
+  selector: { app: deployment-service }
+  ports: [{ name: http, port: 8005, targetPort: 8005 }]

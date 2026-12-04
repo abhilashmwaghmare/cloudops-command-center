@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alert-service
+  namespace: cloudops
+  labels:
+    app: alert-service
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: alert-service }
+  template:
+    metadata:
+      labels: { app: alert-service, tier: backend }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8004"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: alert-service
+          image: cloudops/alert-service:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8004 }]
+          envFrom:
+            - configMapRef: { name: cloudops-config }
+            - secretRef: { name: cloudops-secrets }
+          env:
+            - name: SERVICE_NAME
+              value: "alert-service"
+            - name: PORT
+              value: "8004"
+          readinessProbe:
+            httpGet: { path: /ready, port: 8004 }
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8004 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "384Mi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alert-service
+  namespace: cloudops
+spec:
+  selector: { app: alert-service }
+  ports: [{ name: http, port: 8004, targetPort: 8004 }]

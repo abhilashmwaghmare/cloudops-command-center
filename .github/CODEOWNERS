@@ -1,0 +1,37 @@
+# =============================================================================
+# CloudOps Command Center - GitHub CODEOWNERS (Real-World Team Ownership Map)
+# Replace placeholder team handles with your organization's GitHub teams.
+# =============================================================================
+
+# Default architecture owners
+*                                       @cloudops-platform/principal-architects
+
+# Frontend Engineering Team
+/frontend/                              @cloudops-platform/frontend-team
+
+# Identity & Access Management (IAM / Security) Team
+/services/api-gateway/                  @cloudops-platform/platform-security @cloudops-platform/backend-core
+/services/auth-service/                 @cloudops-platform/platform-security
+/services/user-service/                 @cloudops-platform/platform-security
+
+# Observability & Reliability (SRE) Team
+/services/monitoring-service/           @cloudops-platform/sre-team
+/services/alert-service/                @cloudops-platform/sre-team
+/services/incident-service/             @cloudops-platform/sre-team
+/services/log-service/                  @cloudops-platform/sre-team
+/monitoring/                            @cloudops-platform/sre-team
+/docs/runbooks/                         @cloudops-platform/sre-team
+
+# Release Engineering & Data Analytics Team
+/services/deployment-service/           @cloudops-platform/release-engineering
+/services/analytics-service/            @cloudops-platform/data-analytics
+/services/notification-service/         @cloudops-platform/backend-core
+
+# Database & Schema Governance
+/database/                              @cloudops-platform/data-platform @cloudops-platform/backend-core
+
+# Cloud Infrastructure, IaC & CI/CD (DevOps / Platform Engineering)
+/infrastructure/                        @cloudops-platform/devops-platform
+/.github/workflows/                     @cloudops-platform/devops-platform
+/Jenkinsfile                            @cloudops-platform/devops-platform
+/docker-compose*.yml                    @cloudops-platform/devops-platform

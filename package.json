@@ -1,0 +1,32 @@
+{
+  "name": "cloudops-command-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Real-Time Cloud Operations, Microservices Observability & Incident Management Platform",
+  "engines": {
+    "node": ">=20.18.0 <21.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "shared/node",
+    "frontend",
+    "services/api-gateway",
+    "services/auth-service",
+    "services/user-service",
+    "services/monitoring-service",
+    "services/alert-service",
+    "services/deployment-service",
+    "services/incident-service",
+    "services/log-service",
+    "services/notification-service"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "verify:structure": "python tests/verify_enterprise_structure.py",
+    "smoke": "python scripts/smoke_test.py"
+  }
+}

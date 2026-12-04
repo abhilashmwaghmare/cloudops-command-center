@@ -1,0 +1,17 @@
+global:
+  appMode: "AWS_MODE"
+  imagePullPolicy: "Always"
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 750m
+    memory: 512Mi

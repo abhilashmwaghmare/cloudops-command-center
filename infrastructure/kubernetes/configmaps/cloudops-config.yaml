@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudops-config
+  namespace: cloudops
+data:
+  APP_MODE: "LOCAL_MODE"
+  NODE_ENV: "production"
+  LOG_LEVEL: "info"
+  REDIS_URL: "redis://redis.cloudops.svc.cluster.local:6379"
+  KAFKA_ENABLED: "false"
+  SIMULATOR_ENABLED: "true"
+  AWS_CLOUDWATCH_ENABLED: "false"
+  AWS_S3_REPORTS_ENABLED: "false"

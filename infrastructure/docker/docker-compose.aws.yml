@@ -1,0 +1,21 @@
+# Production AWS EC2 override (`docker compose -f docker-compose.yml -f infrastructure/docker/docker-compose.aws.yml up -d`)
+services:
+  frontend:
+    ports:
+      - "80:8080"
+  postgres:
+    ports: [] # Never expose PostgreSQL publicly on EC2
+  redis:
+    ports: [] # Never expose Redis publicly on EC2
+  api-gateway:
+    environment:
+      APP_MODE: AWS_MODE
+      NODE_ENV: production
+      LOG_LEVEL: info
+  monitoring-service:
+    environment:
+      APP_MODE: AWS_MODE
+      NODE_ENV: production
+  analytics-service:
+    environment:
+      APP_MODE: AWS_MODE

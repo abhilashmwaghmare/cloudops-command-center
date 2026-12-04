@@ -1,0 +1,20 @@
+# Development Roadmap — 14-Phase Execution Plan
+
+This roadmap follows the phased, verified implementation strategy so every layer is tested and validated before building the next.
+
+| Phase | Scope | Key Deliverables | Verification Gate |
+|-------|-------|------------------|-------------------|
+| **Phase 1** | Architecture, Service Boundaries & Folder Structure | Architecture docs, DB design, service catalog & event contracts, env templates, complete repo tree | `tests/verify_phase1.py` passes (structure, JSON contracts, zero empty files) |
+| **Phase 2** | Database Design, Auth Service & API Gateway | PostgreSQL migrations + seeds, shared Node lib (`logger`, `db`, `redis`, `event-bus`, `metrics`, `otel`), `auth-service`, `api-gateway` | Unit & contract tests for JWT, RBAC, rate limit, migrations SQL validation |
+| **Phase 3** | First Five Microservices | Complete `api-gateway`, `auth-service`, `user-service`, `monitoring-service` (with Metrics Simulator & CloudWatch adapter), `alert-service` | Unit tests for all 5 services + simulator scenario verification |
+| **Phase 4** | Remaining Five Microservices | Complete `deployment-service`, `incident-service`, `log-service`, `analytics-service` (Python FastAPI + pytest), `notification-service` (Socket.IO + email) | Unit tests (Jest/Vitest + Pytest) across all remaining 5 services |
+| **Phase 5** | Inter-Service Integration & API Cohesion | Wire gateway routing, event-driven flows (metric -> alert -> incident -> log -> notification), OpenTelemetry trace headers | Integration test suite validating end-to-end payment failure -> recovery workflow |
+| **Phase 6** | Professional Enterprise Frontend | React 18 + TS + Vite + Tailwind + shadcn-style UI + Recharts; all 13 pages (Login, Register, Executive Overview, Infra Monitoring, Services Health, Deployments, Incidents, Alerts, Logs, Analytics, Team, Settings, Instructor Demo Panel); Dark/Light themes; explicit `SIMULATED` badges | Frontend TypeScript check, Vitest component tests, production build verification |
+| **Phase 7** | Real-Time WebSockets, Kafka & Notifications | Socket.IO live rooms, Redis Pub/Sub + optional Kafka producers/consumers, live toast & activity feed updates | WebSocket & event-bus integration tests |
+| **Phase 8** | Docker & Docker Compose | Multi-stage non-root Dockerfiles for frontend + all 10 services, `docker-compose.yml` with `kafka` and `observability` profiles, `docker-compose.override.yml`, operational helper scripts | Dockerfile lint/validation & Compose schema validation |
+| **Phase 9** | Kubernetes & Helm | Namespace, Deployments, Services, ConfigMaps, Secret templates, Ingress, HPA, probes, resource quotas, Helm chart (`values.yaml`, `values-dev.yaml`, `values-prod.yaml`), Minikube/kind guide | Manifest YAML/schema validation & Helm template verification |
+| **Phase 10** | GitHub Actions CI/CD | CI workflow (lint, unit, integration, frontend build, Dockerfile check, Trivy/dependency scan) and CD workflow (SHA tagging, optional ECR push, EC2 deploy, smoke test, rollback) | Workflow YAML validation & local test workflow dry-run |
+| **Phase 11** | Terraform & AWS Deployment | Modular Terraform (`vpc`, `networking`, `security-group`, `iam`, `ec2`, `s3`, plus optional advanced modules), EC2 bootstrap & deploy scripts, least-privilege IAM, `AWS_MODE` docs (no auto-apply) | Terraform syntax/structure check & security policy review |
+| **Phase 12** | Monitoring & Observability | Prometheus scrape & alert rules, Alertmanager routing, Loki config, OpenTelemetry config, 4 ready-to-import Grafana JSON dashboards | JSON/YAML validation for all monitoring configs & dashboards |
+| **Phase 13** | Complete Testing & Hardening | Unit, integration, DB, WebSocket, frontend, E2E test suites + automated 10-service smoke-test script; fix all issues | All runnable test suites pass cleanly |
+| **Phase 14** | 10-Day Classroom Training Docs | Complete `docs/training/day-01.md` through `day-10.md` with objectives, architecture, commands, expected output, errors, troubleshooting, homework & assessments | Documentation completeness audit against all 20 acceptance criteria |

@@ -1,0 +1,8 @@
+# Local developer overrides (automatically merged by `docker compose up`)
+services:
+  api-gateway:
+    environment:
+      LOG_LEVEL: debug
+  monitoring-service:
+    environment:
+      SIMULATOR_INTERVAL_MS: 5000

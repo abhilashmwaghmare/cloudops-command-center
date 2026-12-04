@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: log-service
+  namespace: cloudops
+  labels:
+    app: log-service
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: log-service }
+  template:
+    metadata:
+      labels: { app: log-service, tier: backend }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8007"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: log-service
+          image: cloudops/log-service:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8007 }]
+          envFrom:
+            - configMapRef: { name: cloudops-config }
+            - secretRef: { name: cloudops-secrets }
+          env:
+            - name: SERVICE_NAME
+              value: "log-service"
+            - name: PORT
+              value: "8007"
+          readinessProbe:
+            httpGet: { path: /ready, port: 8007 }
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8007 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "384Mi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: log-service
+  namespace: cloudops
+spec:
+  selector: { app: log-service }
+  ports: [{ name: http, port: 8007, targetPort: 8007 }]

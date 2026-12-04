@@ -1,0 +1,41 @@
+groups:
+  - name: cloudops-slo-alerts
+    rules:
+      - alert: MicroserviceDown
+        expr: up{job="cloudops-microservices"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Microservice {{ $labels.instance }} is down"
+          description: "Prometheus failed to scrape /metrics for over 30s."
+
+      - alert: HighHTTP5xxErrorRate
+        expr: |
+          (sum by (service) (rate(http_requests_total{status_code=~"5.."}[5m]))
+           / clamp_min(sum by (service) (rate(http_requests_total[5m])), 0.001)) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.service }}"
+          description: "5xx error rate exceeded 5% over the last 5 minutes."
+
+      - alert: HighAPILatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le, service) (rate(http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated p95 API latency on {{ $labels.service }}"
+          description: "p95 HTTP latency exceeded 500ms for 2 minutes."
+
+      - alert: HighNodeProcessMemory
+        expr: process_resident_memory_bytes / 1024 / 1024 > 350
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High process memory on {{ $labels.service }}"
+          description: "Resident memory exceeded 350 MiB."

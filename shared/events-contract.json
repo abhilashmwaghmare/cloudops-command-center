@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "envelope": {
+    "requiredFields": ["eventId", "eventType", "sourceService", "timestamp", "correlationId", "payload"]
+  },
+  "transports": {
+    "redisPubSub": {
+      "enabledByDefault": true,
+      "channelPrefix": "cloudops:events:"
+    },
+    "kafka": {
+      "enabledByDefault": false,
+      "envToggle": "KAFKA_ENABLED",
+      "topicPrefix": "cloudops."
+    }
+  },
+  "events": [
+    {
+      "eventType": "metrics.ingested",
+      "redisChannel": "cloudops:events:metrics",
+      "kafkaTopic": "cloudops.metrics",
+      "producers": ["monitoring-service"],
+      "consumers": ["alert-service", "notification-service", "log-service"],
+      "wsEvent": "metrics:update"
+    },
+    {
+      "eventType": "service.health_changed",
+      "redisChannel": "cloudops:events:health",
+      "kafkaTopic": "cloudops.metrics",
+      "producers": ["monitoring-service"],
+      "consumers": ["alert-service", "notification-service", "log-service"],
+      "wsEvent": "service:health"
+    },
+    {
+      "eventType": "alerts.triggered",
+      "redisChannel": "cloudops:events:alerts",
+      "kafkaTopic": "cloudops.alerts",
+      "producers": ["alert-service"],
+      "consumers": ["notification-service", "incident-service", "log-service"],
+      "wsEvent": "alert:new"
+    },
+    {
+      "eventType": "alerts.updated",
+      "redisChannel": "cloudops:events:alerts",
+      "kafkaTopic": "cloudops.alerts",
+      "producers": ["alert-service"],
+      "consumers": ["notification-service", "log-service"],
+      "wsEvent": "alert:updated"
+    },
+    {
+      "eventType": "deployments.updated",
+      "redisChannel": "cloudops:events:deployments",
+      "kafkaTopic": "cloudops.deployments",
+      "producers": ["deployment-service"],
+      "consumers": ["notification-service", "log-service"],
+      "wsEvent": "deployment:updated"
+    },
+    {
+      "eventType": "incidents.updated",
+      "redisChannel": "cloudops:events:incidents",
+      "kafkaTopic": "cloudops.incidents",
+      "producers": ["incident-service"],
+      "consumers": ["notification-service", "log-service"],
+      "wsEvent": "incident:updated"
+    },
+    {
+      "eventType": "logs.ingested",
+      "redisChannel": "cloudops:events:logs",
+      "kafkaTopic": "cloudops.logs",
+      "producers": ["monitoring-service", "alert-service", "deployment-service", "incident-service", "auth-service"],
+      "consumers": ["log-service"],
+      "wsEvent": "log:new"
+    },
+    {
+      "eventType": "notifications.dispatch",
+      "redisChannel": "cloudops:events:notifications",
+      "kafkaTopic": "cloudops.notifications",
+      "producers": ["alert-service", "incident-service", "deployment-service"],
+      "consumers": ["notification-service"],
+      "wsEvent": "notification:new"
+    }
+  ]
+}
