@@ -3,19 +3,26 @@ import { createApp } from './app';
 import { env } from './config/env';
 
 const logger = createLogger(env.SERVICE_NAME);
-const app = createApp();
+const { app, db, eventBus } = createApp();
 
-const server = app.listen(env.PORT, () => {
-  logger.info({ port: env.PORT, appMode: env.APP_MODE }, 'Microservice started');
-});
+async function bootstrap() {
+  await eventBus.connect().catch((err) => logger.warn({ err }, 'Incident EventBus optional connect warning'));
 
-const shutdown = (signal: string) => {
-  logger.info({ signal }, 'Graceful shutdown initiated');
-  server.close(() => {
-    logger.info('HTTP server closed cleanly');
-    process.exit(0);
+  const server = app.listen(env.PORT, () => {
+    logger.info({ port: env.PORT, appMode: env.APP_MODE }, 'Incident service started');
   });
-};
 
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+  const shutdown = (signal: string) => {
+    logger.info({ signal }, 'Shutting down incident-service');
+    server.close(async () => {
+      await eventBus.disconnect().catch(() => undefined);
+      await db.end();
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+void bootstrap();

@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - run: python3 tests/verify_phase1.py
       - run: python3 tests/verify_enterprise_structure.py
+      - run: python3 tests/verify_phase2_3.py
+      - run: python3 tests/verify_phase4.py
 
   node-services-and-frontend:
     name: Node.js Microservices & Frontend CI
