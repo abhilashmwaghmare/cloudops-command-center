@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from '@/lib/auth';
 import { AppShell } from '@/components/layout/AppShell';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
@@ -15,25 +16,42 @@ import { TeamManagementPage } from '@/features/teams/TeamManagementPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { InstructorDemoControlPage } from '@/features/demo-control/InstructorDemoControlPage';
 
+const RequireAuth: React.FC<{ children: React.ReactElement }> = ({ children }) => {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center text-sm text-slate-400">
+        Verifying session...
+      </div>
+    );
+  }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
+
 export const App: React.FC = () => {
   return (
-    <AppShell>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/" element={<ExecutiveOverviewPage />} />
-        <Route path="/infrastructure" element={<InfrastructureMonitoringPage />} />
-        <Route path="/services" element={<MicroservicesHealthPage />} />
-        <Route path="/deployments" element={<DeploymentManagementPage />} />
-        <Route path="/incidents" element={<IncidentManagementPage />} />
-        <Route path="/alerts" element={<AlertCentrePage />} />
-        <Route path="/logs" element={<ApplicationLogsPage />} />
-        <Route path="/analytics" element={<AnalyticsReportsPage />} />
-        <Route path="/teams" element={<TeamManagementPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/demo-control" element={<InstructorDemoControlPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AppShell>
+    <AuthProvider>
+      <AppShell>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/" element={<RequireAuth><ExecutiveOverviewPage /></RequireAuth>} />
+          <Route path="/infrastructure" element={<RequireAuth><InfrastructureMonitoringPage /></RequireAuth>} />
+          <Route path="/services" element={<RequireAuth><MicroservicesHealthPage /></RequireAuth>} />
+          <Route path="/deployments" element={<RequireAuth><DeploymentManagementPage /></RequireAuth>} />
+          <Route path="/incidents" element={<RequireAuth><IncidentManagementPage /></RequireAuth>} />
+          <Route path="/alerts" element={<RequireAuth><AlertCentrePage /></RequireAuth>} />
+          <Route path="/logs" element={<RequireAuth><ApplicationLogsPage /></RequireAuth>} />
+          <Route path="/analytics" element={<RequireAuth><AnalyticsReportsPage /></RequireAuth>} />
+          <Route path="/teams" element={<RequireAuth><TeamManagementPage /></RequireAuth>} />
+          <Route path="/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
+          <Route path="/demo-control" element={<RequireAuth><InstructorDemoControlPage /></RequireAuth>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AppShell>
+    </AuthProvider>
   );
 };
